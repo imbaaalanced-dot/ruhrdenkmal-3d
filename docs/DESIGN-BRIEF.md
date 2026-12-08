@@ -10,9 +10,17 @@ Skeleton: lauffähige three.js-Prototyp-Szene mit prozeduralem Denkmal-Platzhalt
 - Orthografische Iso-Kamera, Dark-Fantasy-Palette wie bei Denkmal Ansturm
 - Zielplattformen: Desktop-Browser und Android-WebView (Hochformat)
 
-## Offene Entscheidungen
+## Entscheidungen
 
-- Konkretes Denkmal / Zielort im Ruhrgebiet (z. B. Hohensyburg, Kirchende, Westhofen)
-- Genre: reiner 3D-Viewer / Erkundung oder Spiel-Loop wie bei Denkmal Ansturm
-- Asset-Pipeline: Fotogrammetrie-GLBs vs. prozedurale Platzhalter
-- Steuerung: Orbit-Kamera, Touch-Gesten, Performance-Budget für Android
+- **Denkmal:** Kriegerdenkmal Herdecke-Kirchende – der steinerne Löwe auf dem Sockel (L01 aus [Denkmal Ansturm](../Denkmal-ansturm)). Begründung: bereits 8 Referenzfotos vorhanden, klein und frei zugänglich, von allen Seiten fotografierbar – ideal für Fotogrammetrie.
+- **Genre:** Reiner 3D-Viewer / interaktive Erkundung des Denkmals. Keine Tower-Defense-Mechanik – die deckt Denkmal Ansturm ab; Ruhrdenkmal 3D ist die technische und inhaltliche Ergänzung (fotorealistisches Denkmal in 3D).
+- **Asset-Pipeline:** Fotogrammetrie-GLB als Herzstück (Ziel: 80–120 Fotos des Löwen reihum, vgl. To-do in Denkmal Ansturm docs/LEVELS.md). Bis dahin prozedurale Platzhalter wie im Skeleton.
+- **Steuerung:** Orbit-Kamera (OrbitControls: Drehen, Pinch-Zoom, Pan), Touch-optimiert.
+- **Performance-Budget Android:** Assets < 100 MB gesamt, Texturen komprimiert (KTX2/WebP), Ziel: erste Interaktion < 3 s auf mittelklassigem Android-Gerät.
+
+## Nächste Schritte
+
+- [ ] Foto-Set Löwe Kirchende aufnehmen (80–120 Fotos) und Fotogrammetrie-Pipeline testen
+- [ ] OrbitControls in `src/engine.js` integrieren, PlatzhalterSzene beibehalten
+- [ ] GLB-Ladepfad (`assets/models/`) vorbereiten, Fallback auf Platzhalter
+- [ ] Kurzprofil des Denkmals für die Info-Anzeige (Baujahr, Bildhauer, Widmung) mit Beleg recherchieren
