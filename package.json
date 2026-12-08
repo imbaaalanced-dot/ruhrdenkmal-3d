@@ -1,0 +1,8 @@
+{
+  "name": "ruhrdenkmal-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/engine.js && node --check src/world.js"
+  }
+}
