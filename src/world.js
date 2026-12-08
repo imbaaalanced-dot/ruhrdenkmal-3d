@@ -8,19 +8,21 @@ export function buildWorld(scene) {
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
+  const monument = new THREE.Group();
+
   const base = new THREE.Mesh(
     new THREE.CylinderGeometry(2.2, 2.6, 0.8, 24),
     new THREE.MeshStandardMaterial({ color: 0x6a6a72, roughness: 0.8 })
   );
   base.position.y = 0.4;
-  scene.add(base);
+  monument.add(base);
 
   const pillar = new THREE.Mesh(
     new THREE.BoxGeometry(1.2, 5, 1.2),
     new THREE.MeshStandardMaterial({ color: 0x8a8a94, roughness: 0.7 })
   );
   pillar.position.y = 3.3;
-  scene.add(pillar);
+  monument.add(pillar);
 
   const top = new THREE.Mesh(
     new THREE.ConeGeometry(1.4, 2.2, 4),
@@ -28,7 +30,9 @@ export function buildWorld(scene) {
   );
   top.position.y = 6.7;
   top.rotation.y = Math.PI / 4;
-  scene.add(top);
+  monument.add(top);
+
+  scene.add(monument);
 
   const trunkMaterial = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 1 });
   const crownMaterial = new THREE.MeshStandardMaterial({ color: 0x24402a, roughness: 1 });
@@ -45,5 +49,5 @@ export function buildWorld(scene) {
     scene.add(tree);
   }
 
-  return { base, pillar, top };
+  return { monument, top };
 }

@@ -21,6 +21,6 @@ Skeleton: lauffähige three.js-Prototyp-Szene mit prozeduralem Denkmal-Platzhalt
 ## Nächste Schritte
 
 - [ ] Foto-Set Löwe Kirchende aufnehmen (80–120 Fotos) und Fotogrammetrie-Pipeline testen
-- [ ] OrbitControls in `src/engine.js` integrieren, PlatzhalterSzene beibehalten
-- [ ] GLB-Ladepfad (`assets/models/`) vorbereiten, Fallback auf Platzhalter
+- [x] OrbitControls in `src/engine.js` integrieren, Platzhalter-Szene beibehalten
+- [x] GLB-Ladepfad (`assets/models/denkmal.glb`) in `src/loader.js`, Fallback auf Platzhalter
 - [ ] Kurzprofil des Denkmals für die Info-Anzeige (Baujahr, Bildhauer, Widmung) mit Beleg recherchieren
