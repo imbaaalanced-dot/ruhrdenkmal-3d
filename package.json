@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/main.js && node --check src/engine.js && node --check src/world.js"
+    "check": "node --check src/main.js && node --check src/engine.js && node --check src/world.js",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
   }
 }

@@ -9,10 +9,11 @@ Aktueller Stand: Skeleton mit lauffähiger Prototyp-Szene (Denkmal-Platzhalter, 
 ES-Module, three.js per CDN über Importmap. Offline läuft der Prototyp über einen lokalen Webserver:
 
 ```bash
-python3 -m http.server 8000
+cd ruhrdenkmal-3d   # zuerst in das geklonte Projektverzeichnis wechseln
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Dann öffnen: `http://localhost:8000` (Desktop-Browser oder Android-WebView). Kein npm-Install und kein Build-Schritt nötig.
+Dann öffnen: `http://localhost:8000` (Desktop-Browser oder Android-WebView). `--bind 127.0.0.1` hält den Server auf Loopback – ohne Angabe hört er auf allen Netzwerkschnittstellen und serviert das jeweils aktive Verzeichnis (z. B. das Home-Verzeichnis mit `.ssh/`, `.bash_history`). Alternativ `npm run serve` (läuft immer aus dem Projektverzeichnis). Kein npm-Install und kein Build-Schritt nötig.
 
 ## Prüfen
 
